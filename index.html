@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cờ Tỉ Phú Quốc Tế — Online &amp; Offline</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <!-- Lobby / Setup Modal -->
+  <div id="lobby-modal" class="modal-backdrop">
+    <div class="modal-card modal-lg">
+      <div class="lobby-header">
+        <span class="logo-pill">MONOPOLY · CHUẨN QUỐC TẾ 40 Ô</span>
+        <h1>🎩 Cờ Tỉ Phú Online</h1>
+        <p class="subtitle">Chơi cùng bạn bè qua mã phòng P2P hoặc đấu với Bot ngay trên trình duyệt</p>
+      </div>
+
+      <div class="mode-tabs">
+        <button class="tab-btn active" data-tab="offline">🎮 Chơi tại chỗ / Bot</button>
+        <button class="tab-btn" data-tab="host">🌐 Tạo phòng Online</button>
+        <button class="tab-btn" data-tab="join">🔗 Vào phòng bạn bè</button>
+      </div>
+
+      <!-- Tab: Offline / Bot -->
+      <div id="tab-offline" class="tab-panel">
+        <div class="setup-row">
+          <label for="offline-count">Số người chơi (2–4):</label>
+          <select id="offline-count">
+            <option value="2" selected>2 người chơi</option>
+            <option value="3">3 người chơi</option>
+            <option value="4">4 người chơi</option>
+          </select>
+        </div>
+        <div id="offline-players" class="player-inputs"></div>
+        <button id="start-offline-btn" class="btn btn-primary btn-lg">Bắt đầu ván đấu</button>
+      </div>
+
+      <!-- Tab: Host Online -->
+      <div id="tab-host" class="tab-panel hidden">
+        <div class="setup-row">
+          <label for="host-name">Tên của bạn:</label>
+          <input type="text" id="host-name" value="Chủ phòng" maxlength="16" />
+        </div>
+        <div id="host-room-box" class="room-box hidden">
+          <div>Mã phòng của bạn:</div>
+          <div class="room-code-row">
+            <span id="host-room-code" class="room-code">...</span>
+            <button id="copy-code-btn" class="btn btn-sm">📋 Sao chép</button>
+          </div>
+          <small class="muted">Gửi mã này cho bạn bè để họ vào tab "Vào phòng bạn bè".</small>
+        </div>
+        <button id="create-room-btn" class="btn btn-primary">Tạo mã phòng Online</button>
+        <div id="host-lobby-list" class="lobby-players hidden"></div>
+        <div class="host-actions hidden" id="host-start-area">
+          <button id="add-bot-online-btn" class="btn btn-secondary">+ Thêm Bot</button>
+          <button id="start-online-btn" class="btn btn-success">Bắt đầu ván Online</button>
+        </div>
+      </div>
+
+      <!-- Tab: Join Online -->
+      <div id="tab-join" class="tab-panel hidden">
+        <div class="setup-row">
+          <label for="join-name">Tên của bạn:</label>
+          <input type="text" id="join-name" value="Khách" maxlength="16" />
+        </div>
+        <div class="setup-row">
+          <label for="join-code">Mã phòng (VD: CTP-1234):</label>
+          <input type="text" id="join-code" placeholder="Nhập mã phòng..." maxlength="12" />
+        </div>
+        <button id="join-room-btn" class="btn btn-primary btn-lg">Kết nối vào phòng</button>
+        <div id="join-status" class="status-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Game Shell -->
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div>
+          <h2>🎩 Cờ Tỉ Phú</h2>
+          <span id="net-badge" class="net-badge">Offline</span>
+        </div>
+        <button id="new-game-btn" class="btn btn-sm">Phòng / Mới</button>
+      </div>
+
+      <div id="players-panel" class="players-panel"></div>
+
+      <div class="quick-actions">
+        <button id="open-manage-btn" class="btn btn-sm btn-secondary">🏘️ Quản lý đất &amp; Thế chấp</button>
+        <button id="open-trade-btn" class="btn btn-sm btn-accent">🤝 Giao dịch</button>
+      </div>
+
+      <div class="log-box">
+        <h3>Nhật ký ván đấu</h3>
+        <ul id="game-log"></ul>
+      </div>
+    </aside>
+
+    <main class="board-area">
+      <div id="board" class="board">
+        <div class="board-center">
+          <div class="center-deco-chest">📦 KHÍ VẬN</div>
+          <div class="center-deco-chance">❓ CƠ HỘI</div>
+
+          <div class="center-brand">MONOPOLY</div>
+          <div id="turn-banner" class="turn-banner">Sẵn sàng</div>
+
+          <div class="dice-tray">
+            <div id="die-1" class="die">1</div>
+            <div id="die-2" class="die">1</div>
+          </div>
+
+          <div id="action-card" class="action-card">
+            Tạo hoặc vào phòng để bắt đầu!
+          </div>
+
+          <div id="controls" class="controls">
+            <button id="roll-btn" class="btn btn-primary hidden">🎲 Tung xúc xắc</button>
+            <button id="buy-btn" class="btn btn-success hidden">🏠 Mua đất</button>
+            <button id="auction-btn" class="btn btn-warning hidden">🔨 Đấu giá</button>
+            <button id="bail-btn" class="btn btn-warning hidden">🔓 Nộp $50 ra tù</button>
+            <button id="jail-card-btn" class="btn btn-accent hidden">🎫 Dùng thẻ Ra Tù</button>
+            <button id="end-turn-btn" class="btn btn-secondary hidden">➡️ Kết thúc lượt</button>
+            <button id="bankrupt-btn" class="btn btn-danger hidden">💥 Tuyên bố phá sản</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Property Deed Inspector Modal -->
+  <div id="deed-modal" class="modal-backdrop hidden">
+    <div class="modal-card deed-card">
+      <div id="deed-header" class="deed-header">Tên đất</div>
+      <div id="deed-body" class="deed-body"></div>
+      <button id="close-deed-btn" class="btn btn-secondary">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Manage Properties (Build / Sell House / Mortgage) Modal -->
+  <div id="manage-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg">
+      <h2>🏘️ Quản lý bất động sản</h2>
+      <p class="subtitle">Xây nhà đều theo nhóm màu, thế chấp (nhận 50%) hoặc chuộc lại (+10% lãi).</p>
+      <div id="manage-list" class="manage-list"></div>
+      <button id="close-manage-btn" class="btn btn-secondary">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Auction Modal -->
+  <div id="auction-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>🔨 Đấu giá: <span id="auction-tile-name"></span></h2>
+      <p id="auction-info" class="subtitle"></p>
+      <div class="auction-bid-box">
+        <div>Giá cao nhất hiện tại: <strong id="auction-price">$0</strong></div>
+        <div>Người giữ giá: <strong id="auction-leader">Chưa có</strong></div>
+        <div>Đang hỏi lượt: <strong id="auction-turn">...</strong></div>
+      </div>
+      <div id="auction-controls" class="controls">
+        <button id="bid-10-btn" class="btn btn-success">+$10</button>
+        <button id="bid-50-btn" class="btn btn-success">+$50</button>
+        <button id="bid-pass-btn" class="btn btn-secondary">Bỏ lượt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trade Modal -->
+  <div id="trade-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg">
+      <h2>🤝 Giao dịch với người chơi</h2>
+      <div class="setup-row">
+        <label for="trade-target">Đối tác:</label>
+        <select id="trade-target"></select>
+      </div>
+      <div class="trade-grid">
+        <div class="trade-col">
+          <h4>Bạn đưa:</h4>
+          <label>Tiền ($): <input type="number" id="trade-give-cash" value="0" min="0" step="10" /></label>
+          <div id="trade-give-props" class="trade-props"></div>
+        </div>
+        <div class="trade-col">
+          <h4>Bạn nhận:</h4>
+          <label>Tiền ($): <input type="number" id="trade-get-cash" value="0" min="0" step="10" /></label>
+          <div id="trade-get-props" class="trade-props"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="send-trade-btn" class="btn btn-primary">Gửi đề nghị</button>
+        <button id="close-trade-btn" class="btn btn-secondary">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Incoming Trade Offer Modal -->
+  <div id="trade-offer-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>📩 Đề nghị giao dịch mới</h2>
+      <div id="trade-offer-summary" class="action-card"></div>
+      <div class="controls">
+        <button id="accept-trade-btn" class="btn btn-success">✅ Chấp nhận</button>
+        <button id="decline-trade-btn" class="btn btn-danger">❌ Từ chối</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winner Modal -->
+  <div id="winner-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h1>🏆 Nhà Tỉ Phú Cuối Cùng!</h1>
+      <p id="winner-text" class="subtitle"></p>
+      <button id="play-again-btn" class="btn btn-primary btn-lg">Quay lại sảnh</button>
+    </div>
+  </div>
+
+  <script src="board-data.js"></script>
+  <script src="net.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

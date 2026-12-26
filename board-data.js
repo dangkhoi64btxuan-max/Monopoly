@@ -1,0 +1,82 @@
+// Official 40-tile International Monopoly structure (Vietnamese names)
+const TILES = [
+  { id: 0, name: 'BẮT ĐẦU', type: 'start' },
+  { id: 1, name: 'Phố Cổ HN', type: 'prop', group: 'brown', color: '#955436', price: 60, rents: [2, 10, 30, 90, 160, 250], houseCost: 50 },
+  { id: 2, name: 'Khí Vận', type: 'chest' },
+  { id: 3, name: 'Chợ Đồng Xuân', type: 'prop', group: 'brown', color: '#955436', price: 60, rents: [4, 20, 60, 180, 320, 450], houseCost: 50 },
+  { id: 4, name: 'Thuế Thu Nhập', type: 'tax', amount: 200 },
+  { id: 5, name: 'Ga Hà Nội', type: 'rail', price: 200 },
+  { id: 6, name: 'Sapa', type: 'prop', group: 'sky', color: '#38bdf8', price: 100, rents: [6, 30, 90, 270, 400, 550], houseCost: 50 },
+  { id: 7, name: 'Cơ Hội', type: 'chance' },
+  { id: 8, name: 'Hạ Long', type: 'prop', group: 'sky', color: '#38bdf8', price: 100, rents: [6, 30, 90, 270, 400, 550], houseCost: 50 },
+  { id: 9, name: 'Ninh Bình', type: 'prop', group: 'sky', color: '#38bdf8', price: 120, rents: [8, 40, 100, 300, 450, 600], houseCost: 50 },
+  { id: 10, name: 'THĂM TÙ', type: 'jail' },
+
+  { id: 11, name: 'Huế', type: 'prop', group: 'pink', color: '#d93a96', price: 140, rents: [10, 50, 150, 450, 625, 750], houseCost: 100 },
+  { id: 12, name: 'Điện Lực', type: 'util', price: 150 },
+  { id: 13, name: 'Đà Nẵng', type: 'prop', group: 'pink', color: '#d93a96', price: 140, rents: [10, 50, 150, 450, 625, 750], houseCost: 100 },
+  { id: 14, name: 'Hội An', type: 'prop', group: 'pink', color: '#d93a96', price: 160, rents: [12, 60, 180, 500, 700, 900], houseCost: 100 },
+  { id: 15, name: 'Ga Đà Nẵng', type: 'rail', price: 200 },
+  { id: 16, name: 'Nha Trang', type: 'prop', group: 'orange', color: '#f97316', price: 180, rents: [14, 70, 200, 550, 750, 950], houseCost: 100 },
+  { id: 17, name: 'Khí Vận', type: 'chest' },
+  { id: 18, name: 'Đà Lạt', type: 'prop', group: 'orange', color: '#f97316', price: 180, rents: [14, 70, 200, 550, 750, 950], houseCost: 100 },
+  { id: 19, name: 'Mũi Né', type: 'prop', group: 'orange', color: '#f97316', price: 200, rents: [16, 80, 220, 600, 800, 1000], houseCost: 100 },
+  { id: 20, name: 'ĐỖ XE FREE', type: 'free' },
+
+  { id: 21, name: 'Phú Quốc', type: 'prop', group: 'red', color: '#dc2626', price: 220, rents: [18, 90, 250, 700, 875, 1050], houseCost: 150 },
+  { id: 22, name: 'Cơ Hội', type: 'chance' },
+  { id: 23, name: 'Cần Thơ', type: 'prop', group: 'red', color: '#dc2626', price: 220, rents: [18, 90, 250, 700, 875, 1050], houseCost: 150 },
+  { id: 24, name: 'Vũng Tàu', type: 'prop', group: 'red', color: '#dc2626', price: 240, rents: [20, 100, 300, 750, 925, 1100], houseCost: 150 },
+  { id: 25, name: 'Ga Sài Gòn', type: 'rail', price: 200 },
+  { id: 26, name: 'Bến Thành', type: 'prop', group: 'yellow', color: '#eab308', price: 260, rents: [22, 110, 330, 800, 975, 1150], houseCost: 150 },
+  { id: 27, name: 'Nguyễn Huệ', type: 'prop', group: 'yellow', color: '#eab308', price: 260, rents: [22, 110, 330, 800, 975, 1150], houseCost: 150 },
+  { id: 28, name: 'Cấp Nước', type: 'util', price: 150 },
+  { id: 29, name: 'Thủ Thiêm', type: 'prop', group: 'yellow', color: '#eab308', price: 280, rents: [24, 120, 360, 850, 1025, 1200], houseCost: 150 },
+  { id: 30, name: 'VÀO TÙ!', type: 'gotojail' },
+
+  { id: 31, name: 'Hồ Gươm', type: 'prop', group: 'green', color: '#16a34a', price: 300, rents: [26, 130, 390, 900, 1100, 1275], houseCost: 200 },
+  { id: 32, name: 'Tràng Tiền', type: 'prop', group: 'green', color: '#16a34a', price: 300, rents: [26, 130, 390, 900, 1100, 1275], houseCost: 200 },
+  { id: 33, name: 'Khí Vận', type: 'chest' },
+  { id: 34, name: 'Ba Đình', type: 'prop', group: 'green', color: '#16a34a', price: 320, rents: [28, 150, 450, 1000, 1200, 1400], houseCost: 200 },
+  { id: 35, name: 'Ga Bến Thành', type: 'rail', price: 200 },
+  { id: 36, name: 'Cơ Hội', type: 'chance' },
+  { id: 37, name: 'Bitexco', type: 'prop', group: 'navy', color: '#1d4ed8', price: 350, rents: [35, 175, 500, 1100, 1300, 1500], houseCost: 200 },
+  { id: 38, name: 'Thuế Xa Xỉ', type: 'tax', amount: 100 },
+  { id: 39, name: 'Landmark 81', type: 'prop', group: 'navy', color: '#1d4ed8', price: 400, rents: [50, 200, 600, 1400, 1700, 2000], houseCost: 200 }
+];
+
+const CHANCE_CARDS = [
+  { text: 'Tiến tới ô BẮT ĐẦU (Nhận $200).', moveTo: 0 },
+  { text: 'Tiến tới Landmark 81.', moveTo: 39 },
+  { text: 'Tiến tới Vũng Tàu (qua BẮT ĐẦU nhận $200).', moveTo: 24 },
+  { text: 'Tiến tới Huế (qua BẮT ĐẦU nhận $200).', moveTo: 11 },
+  { text: 'Tiến tới Ga gần nhất.', nearestRail: true },
+  { text: 'Ngân hàng trả cổ tức +$50.', money: 50 },
+  { text: 'Nhận Thẻ Ra Tù Miễn Phí!', jailCard: true },
+  { text: 'Lùi lại 3 bước.', moveRel: -3 },
+  { text: 'Vào tù ngay lập tức! Không qua BẮT ĐẦU.', jail: true },
+  { text: 'Sửa chữa nhà cửa: -$25 mỗi nhà, -$100 mỗi khách sạn.', repairs: [25, 100] },
+  { text: 'Phạt chạy quá tốc độ -$15.', money: -15 },
+  { text: 'Du lịch Ga Hà Nội (qua BẮT ĐẦU nhận $200).', moveTo: 5 },
+  { text: 'Được bầu làm chủ tịch HĐQT: Trả mỗi người $50.', payEach: 50 },
+  { text: 'Khoản vay xây dựng đáo hạn: Nhận +$150.', money: 150 }
+];
+
+const CHEST_CARDS = [
+  { text: 'Tiến tới ô BẮT ĐẦU (Nhận $200).', moveTo: 0 },
+  { text: 'Lỗi ngân hàng có lợi cho bạn: Nhận +$200.', money: 200 },
+  { text: 'Phí khám bệnh: Trả -$50.', money: -50 },
+  { text: 'Bán cổ phiếu thu lời: Nhận +$50.', money: 50 },
+  { text: 'Nhận Thẻ Ra Tù Miễn Phí!', jailCard: true },
+  { text: 'Vào tù ngay lập tức!', jail: true },
+  { text: 'Quỹ nghỉ lễ đáo hạn: Nhận +$100.', money: 100 },
+  { text: 'Hoàn thuế thu nhập: Nhận +$20.', money: 20 },
+  { text: 'Sinh nhật bạn! Mỗi người chơi tặng bạn $10.', collectEach: 10 },
+  { text: 'Bảo hiểm nhân thọ đáo hạn: Nhận +$100.', money: 100 },
+  { text: 'Đóng viện phí: Trả -$100.', money: -100 },
+  { text: 'Đóng học phí: Trả -$50.', money: -50 },
+  { text: 'Nhận phí tư vấn: +$25.', money: 25 },
+  { text: 'Đánh giá tu sửa đường phố: -$40/nhà, -$115/khách sạn.', repairs: [40, 115] },
+  { text: 'Giải nhì cuộc thi sắc đẹp: Nhận +$10.', money: 10 },
+  { text: 'Thừa kế tài sản: Nhận +$100.', money: 100 }
+];
